@@ -6,7 +6,7 @@ Shippers write things like `hlo need rate dubia to manchster air 35kgs dap`, sen
 
 ## Why I built it
 
-My product said it collected weight, CBM and Incoterms. When I wrote the test cases, I found it didn't. The original prompt put everything into one free-text "cargo" field, so none of the three was captured as a value the team could use. The evals made that gap visible, and then showed when it was closed.
+My product said it collected weight, CBM and Incoterms. Building the test cases showed that it didn't. The original prompt put everything into one free-text "cargo" field, so none of the three was captured as a value the team could use. The evals made that gap visible, and then showed when it was closed.
 
 ## Results
 
@@ -21,7 +21,7 @@ Model: `gpt-4o-mini`, three runs each. A field counts as captured only if the va
 
 **The number I trust most is the held-out one: 75% to 96-97% of checks.** Twelve of the first 36 messages were never used for tuning, and that was the score on them before I had looked at their failures (prompt v4).
 
-After that I fixed two failures I had seen in the held-out set, port codes and sea containers requested by air, so those messages stopped being unseen. The current version scores 99-100% on them, but I don't quote that as a fair result. I wrote 12 fresh messages to check the fixes, including traps for the new rules. They scored 97-100% on first contact, and one more fix came out of that.
+After that I fixed two failures I had seen in the held-out set, port codes and sea containers requested by air, so those messages stopped being unseen. The current version scores 99-100% on them, but I don't quote that as a fair result. I added 12 fresh messages to check the fixes, including traps for the new rules. They scored 97-100% on first contact, and one more fix came out of that.
 
 Much of the gain comes from asking for separate fields at all, which the original prompt did not do.
 
@@ -73,5 +73,5 @@ The scorer has its own test: a perfect answer must score 100%, and a wrong weigh
 ## Known limits
 
 - The transport mode is sometimes guessed as sea when the message doesn't say. This is the most common remaining miss.
-- 48 messages is a small set, and I wrote them myself. Real enquiries will bring cases I haven't thought of, and those should be added here.
+- 48 messages is a small set, drafted with AI help and not taken from real traffic. Real enquiries will bring cases I haven't thought of, and those should be added here.
 - Reply wording and translation quality are not scored yet. That needs human review or a judge model.
